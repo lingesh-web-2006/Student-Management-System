@@ -1,0 +1,255 @@
+ /* ===== Global Reset ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #e9eef5, #dfe6ee);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== App Container ===== */
+.app {
+  width: 390px;
+  height: 100vh;
+  background: #ffffff;
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, #0d47a1, #1e88e5);
+  color: white;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ===== Back Button ===== */
+.back {
+  border: none;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.back:hover { background: rgba(255,255,255,0.35); }
+
+/* ===== Screen ===== */
+.screen {
+  flex:1;
+  padding: 20px 18px 120px;
+  overflow-y: auto;
+}
+
+/* Intro */
+.intro {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Feature Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Feature Cards */
+.card {
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover { box-shadow: 0 14px 28px rgba(0,0,0,0.15); transform: translateY(-2px);}
+.card:active { transform: scale(0.96); }
+
+.card-icon { font-size: 28px; }
+.card h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.card span { font-size: 12px; color: #6b7280; }
+
+/* Feature Detail */
+.feature-detail { text-align: center; padding-top: 40px; }
+.card-icon-large { font-size: 60px; margin-bottom: 16px; }
+
+/* Typography */
+h2 { font-size: 18px; margin-bottom: 8px; color: #111827; }
+p { font-size: 14px; color: #374151; line-height: 1.6; }
+.hint { font-size: 12px; color: #6b7280; font-style: italic; margin-top: 10px; }
+
+/* Floating Emergency Button */
+.fab {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  color: white;
+  background: linear-gradient(135deg, #d32f2f, #ff5252);
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(211,47,47,0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.fab:active { transform: scale(0.9); box-shadow: 0 8px 18px rgba(211,47,47,0.4); }
+
+/* ===== Bottom Navigation ===== */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.nav-item {
+  font-size: 14px;
+  text-align: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-item.active, .nav-item:hover {
+  color: #0d47a1;
+  transform: translateY(-2px);
+  font-weight: 600;
+}
+/* ===== Page Slide Animation ===== */
+.screen {
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Slide in from right on screen change */
+.app[data-screen-changing="true"] .screen {
+  transform: translateX(20px);
+  opacity: 0.3;
+}
+
+/* ===== Card Hover Effects ===== */
+.card {
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  border-radius: 22px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(180deg, #e3f2fd, #ffffff);
+}
+
+/* ===== Card Active/Tap Effect ===== */
+.card:active {
+  transform: scale(0.96);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.12);
+}
+
+/* ===== Floating Emergency Button Hover ===== */
+.fab {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+}
+.fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 16px 32px rgba(211,47,47,0.65);
+  background: linear-gradient(135deg, #e53935, #ff1744);
+}
+
+/* ===== Feature Detail Large Icon Animation ===== */
+.card-icon-large {
+  animation: icon-bounce 0.6s ease forwards;
+}
+
+@keyframes icon-bounce {
+  0% { transform: scale(0.6); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ===== Intro Text Fade-in ===== */
+.intro {
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards 0.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ===== Bottom Nav Smooth Hover ===== */
+.bottom-nav .nav-item {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.bottom-nav .nav-item:hover {
+  transform: translateY(-2px);
+  color: #0d47a1;
+}
+
+/* ===== Scrollbar Styling ===== */
+.screen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.screen::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 6px;
+}
+
+.screen::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+
+.screen::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ===== Extra Shadows for Cards ===== */
+.card, .feature-detail {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== Status Banner Example ===== */
+.status-banner {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  color: white;
+  border-radius: 16px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  animation: fadeIn 0.6s ease forwards;
+}
